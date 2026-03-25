@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "r3lm"
+version = "0.1.0"
+description = "Reinforcement Learning from LLM Feedback — a trainable judge for system-level alignment"
+requires-python = ">=3.11"
+dependencies = [
+    "ollama>=0.4",
+    "torch>=2.1",
+    "transformers>=4.36",
+    "peft>=0.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+labeling = ["gradio>=4.0"]
+figures = ["matplotlib>=3.8", "seaborn>=0.13", "numpy>=1.26"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,38 @@
+# R3LM default configuration
+
+constitution: "configs/constitutions/nba_debates.yaml"  # must exist, error if missing
+
+generator:
+  backend: "ollama"
+  model_name: "mistral:latest"
+  num_candidates: 4          # K candidates per prompt
+  temperature: 0.8
+  top_p: 0.95
+  max_new_tokens: 512
+
+judge:
+  backend: "transformers"
+  model_name: "mistralai/Mistral-7B-Instruct-v0.2"
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+  learning_rate: 2.0e-5
+  batch_size: 8
+  num_epochs: 3
+
+selector:
+  mode: "best_of_k"          # "best_of_k", "rejection", "revision"
+  rejection_threshold: 1
+
+data:
+  dataset_dir: "data/nba_debates"
+  candidates: "data/candidates.jsonl"
+  labels: "data/labels.jsonl"
+  val_split: 0.1
+  test_split: 0.1
+
+logging:
+  output_dir: "logs/"
+  use_wandb: false
+  wandb_project: "r3lm"
